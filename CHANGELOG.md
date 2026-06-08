@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.13.1] - 2026-06-07
+
+### Fixed
+
+- Suppressed the spurious `googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0` warning by passing `cache_discovery=False` when building the YouTube service. The file cache is incompatible with `google-auth` (which we use via `google-auth-oauthlib`); discovery docs are still cached in-memory for the life of the subprocess, which is all the dock's short-lived hook invocations need.
+
 ## [0.13.0] - 2026-04-20
 
 ### Added

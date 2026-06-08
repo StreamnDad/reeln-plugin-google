@@ -107,4 +107,10 @@ def build_youtube_service(credentials: Any) -> Any:
     except ImportError as exc:
         raise AuthError(f"Google API client library not installed: {exc}") from exc
 
-    return build("youtube", "v3", credentials=credentials)
+    # ``cache_discovery=False`` suppresses the noisy
+    # ``file_cache is only supported with oauth2client<4.0.0`` warning.
+    # The file cache is incompatible with ``google-auth`` (we use it via
+    # ``google-auth-oauthlib``), and discovery docs are still cached
+    # in-memory for the life of the process — which is all we need given
+    # that each CLI hook invocation runs in a short-lived subprocess.
+    return build("youtube", "v3", credentials=credentials, cache_discovery=False)
