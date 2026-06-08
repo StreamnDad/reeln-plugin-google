@@ -66,6 +66,14 @@ ignore_missing_imports = true
 module = "google.*"
 ignore_missing_imports = true
 
+# ``google-auth`` ships without inline type hints — ``Credentials.refresh``,
+# ``Credentials.from_authorized_user_file`` etc. all trip mypy's strict
+# ``no-untyped-call`` check on newer mypy releases. Silence for our own
+# auth module so CI and local environments agree regardless of mypy version.
+[[tool.mypy.overrides]]
+module = "reeln_google_plugin.auth"
+disallow_untyped_calls = false
+
 [[tool.mypy.overrides]]
 module = "google_auth_oauthlib.*"
 ignore_missing_imports = true

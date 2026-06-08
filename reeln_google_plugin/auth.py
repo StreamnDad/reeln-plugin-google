@@ -67,7 +67,7 @@ def get_credentials(
     creds: Credentials | None = None
 
     if credentials_cache.exists():
-        creds = Credentials.from_authorized_user_file(  # type: ignore[no-untyped-call]
+        creds = Credentials.from_authorized_user_file(
             str(credentials_cache), effective_scopes
         )
 
