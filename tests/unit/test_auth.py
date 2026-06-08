@@ -273,7 +273,14 @@ class TestBuildYoutubeService:
             result = build_youtube_service(fake_creds)
 
         assert result is mock_service
-        mock_build.assert_called_once_with("youtube", "v3", credentials=fake_creds)
+        # ``cache_discovery=False`` is intentional: silences the
+        # ``file_cache only supported with oauth2client<4.0.0`` warning.
+        mock_build.assert_called_once_with(
+            "youtube",
+            "v3",
+            credentials=fake_creds,
+            cache_discovery=False,
+        )
 
     def test_import_error_raises_auth_error(self) -> None:
         with (
